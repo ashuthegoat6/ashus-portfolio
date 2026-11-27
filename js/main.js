@@ -204,7 +204,11 @@
     card.style.setProperty('--dim', (k * 0.45).toFixed(3));
     card.style.setProperty('--edge', '0');
     card.style.setProperty('--lift', '0');
-    card.style.setProperty('--frame', '0');
+    card.style.setProperty('--frame', '0');    // A case study being pushed back also blurs and fades out of focus
+    if (card.classList.contains('card--case')) {
+      card.style.filter = k > 0.002 ? `blur(${(k * 9).toFixed(2)}px)` : '';
+      card.style.opacity = (1 - 0.65 * k).toFixed(3);
+    }
   }
 
   // Cards marked data-glass (Other Videos, Contact) aren't thrown. They slide
@@ -315,6 +319,7 @@
     if (forward) flyer._entering = true;
     if (!glassy) {
       flyer.classList.add('is-flying');
+      if (!forward) flyer.classList.add('is-leaving');
       under.classList.add('is-back');
     }
     cards.forEach((c) => c.querySelectorAll('video').forEach(syncVideo));
@@ -342,7 +347,7 @@
         poseBack(under, 1 - easeOut(p), underTop);
       }
       if (p < 1) { requestAnimationFrame(step); return; }
-      flyer.classList.remove('is-flying');
+      flyer.classList.remove('is-flying', 'is-leaving');
       under.classList.remove('is-back');
       flyer._entering = false;
       cur = to;
