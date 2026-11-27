@@ -204,11 +204,9 @@
     card.style.setProperty('--dim', (k * 0.45).toFixed(3));
     card.style.setProperty('--edge', '0');
     card.style.setProperty('--lift', '0');
-    card.style.setProperty('--frame', '0');    // A case study being pushed back also blurs and fades out of focus
-    if (card.classList.contains('card--case')) {
-      card.style.filter = k > 0.002 ? `blur(${(k * 9).toFixed(2)}px)` : '';
-      card.style.opacity = (1 - 0.65 * k).toFixed(3);
-    }
+    card.style.setProperty('--frame', '0');    // Every page being pushed back also blurs and fades out of focus
+    card.style.filter = k > 0.002 ? `blur(${(k * 9).toFixed(2)}px)` : '';
+    card.style.opacity = (1 - 0.65 * k).toFixed(3);
   }
 
   // Cards marked data-glass (Other Videos, Contact) aren't thrown. They slide
