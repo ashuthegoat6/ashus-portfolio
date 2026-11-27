@@ -30,7 +30,7 @@ body {
   font-family: var(--f-body);
   font-size: clamp(17px, 1.05rem + .35vw, 23px);
   line-height: 1.2;
-  overflow-x: hidden;
+  overflow-x: clip; /* not hidden: that would make body a scroll box and break the sticky cards */
   -webkit-font-smoothing: antialiased;
 }
 img, video { display: block; max-width: 100%; }
@@ -221,7 +221,6 @@ html.js .in [data-reveal] { opacity: 1; transform: none; }
   transition: box-shadow .4s var(--ease);
 }
 .hero-photo:hover img { transform: scale(1.05); filter: brightness(1.08) saturate(1.1); }
-.hero-photo:hover::after { box-shadow: inset 0 0 0 3px var(--gold); }
 
 .hero-titles { position: absolute; inset: 0; pointer-events: none; font-family: var(--f-h1); text-transform: uppercase; line-height: 1; }
 .hero-titles span { position: absolute; display: block; white-space: nowrap; }
@@ -311,7 +310,7 @@ html.js .in [data-reveal] { opacity: 1; transform: none; }
   aspect-ratio: 16 / 9;
   border-radius: var(--radius, clamp(40px, 15cqw, 200px));
   overflow: hidden;
-  background: #0b0b0b;
+  background: #000;
 }
 .case--goml .case-media, .case--nouns .case-media { --radius: clamp(40px, 15vw, 200px); }
 .case--tll .case-media { --radius: 0; background: #000; }
@@ -331,9 +330,13 @@ html.js .in [data-reveal] { opacity: 1; transform: none; }
   width: calc(1175 * var(--u)); height: calc(593 * var(--u));
   transform: translate(-50%, -50%) scale(.97);
   border-radius: calc(50 * var(--u));
-  background: var(--panel);
-  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, .5);
+  /* Frosted glass: the video stays visible underneath, just blurred */
+  background:
+    linear-gradient(140deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .02) 60%),
+    rgba(0, 0, 0, .2);
+  -webkit-backdrop-filter: blur(7px) saturate(140%) brightness(.88); backdrop-filter: blur(7px) saturate(140%) brightness(.88);
+  border: 1px solid rgba(255, 255, 255, .22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 18px 40px rgba(0, 0, 0, .35);
   opacity: 0;
   transition: opacity .3s linear, transform .4s var(--ease);
 }
@@ -341,10 +344,12 @@ html.js .in [data-reveal] { opacity: 1; transform: none; }
 
 .box {
   position: relative;
-  border: max(2px, calc(8 * var(--u))) solid var(--white);
-  border-radius: calc(20 * var(--u));
-  background: rgba(0, 0, 0, .28);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255, 255, 255, .42);
+  border-radius: max(14px, calc(26 * var(--u)));
+  /* Glass: frosted, slightly lit from the top-left, video still shows through */
+  background: linear-gradient(140deg, rgba(255, 255, 255, .17), rgba(255, 255, 255, .05) 55%, rgba(255, 255, 255, .09));
+  -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(255, 255, 255, .08), 0 10px 30px rgba(0, 0, 0, .3);
 }
 .title-box { padding: calc(14 * var(--u)) calc(34 * var(--u)); }
 .case-title {
@@ -379,7 +384,7 @@ html.js .in [data-reveal] { opacity: 1; transform: none; }
   .case--tll .case-media video { border-radius: 0; }
   .case-info { position: relative; inset: auto; --u: 1px; padding: 22px 0 0; gap: 14px; }
   .case-panel { display: none; }
-  .box { border-width: 4px; border-radius: 16px; }
+  .box { border-radius: 16px; }
   .title-box, .case--tll .title-box { padding: 10px 18px; max-width: 100%; }
   .case-title, .case--tll .case-title { font-size: clamp(26px, 8.4vw, 44px); white-space: normal; -webkit-text-stroke-width: 1.5px; }
   .case-sub { font-size: 16px; }
@@ -405,7 +410,6 @@ html.js .in [data-reveal] { opacity: 1; transform: none; }
 .vcard-media video { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; transition: transform .6s var(--ease); }
 .vcard-media::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 0 var(--gold); transition: box-shadow .35s var(--ease); }
 .vcard:hover .vcard-media video, .vcard:focus-visible .vcard-media video { transform: scale(1.04); }
-.vcard:hover .vcard-media::after, .vcard:focus-visible .vcard-media::after { box-shadow: inset 0 0 0 3px var(--gold); }
 .vcard h3 { font-family: var(--f-h1); font-size: clamp(30px, 3.5vw, 48px); letter-spacing: -.05em; line-height: 1; transition: color .3s; }
 .vcard:hover h3 { color: var(--gold); }
 @media (max-width: 760px) {
@@ -484,15 +488,140 @@ span.social { opacity: .9; cursor: default; }
 .hero-sig, .foot-sig { aspect-ratio: 201 / 157; object-fit: fill; }
 
 /* ---- Layout fixes after visual check ---- */
-.vcard-media { clip-path: inset(0 round 25px); }
+.vcard-media video { clip-path: inset(0 round 25px); }
 @media (max-width: 560px) {
   .foot-col h2 { font-size: 26px; margin-bottom: 16px; }
   .foot-col li { font-size: 17px; }
   .foot-col li + li { margin-top: 12px; }
   .foot-sub li { font-size: 15px; }
   .foot-sig { width: 120px; }
-  .vcard-media { clip-path: inset(0 round 20px); }
+  .vcard-media video { clip-path: inset(0 round 20px); }
 }
 
 /* Keep slide-in-from-the-side animations from causing sideways scrolling on phones */
 main, .footer { overflow-x: clip; }
+
+/* ==========================================================================
+   CARD DECK — each section is a card. Scrolling throws the next card down
+   from the top of the screen onto the pile.
+   ========================================================================== */
+.deck {
+  position: relative;
+  padding: 0 clamp(3px, .5vw, 8px);
+}
+.card {
+  position: sticky;
+  top: var(--stick, 0px);
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(100px, 13vh, 136px) 0 clamp(56px, 8vh, 90px);
+  z-index: 1;
+  background: #000;
+  border: 1px solid rgba(248, 217, 152, .14);
+  border-radius: clamp(10px, 1.2vw, 16px);
+  /* Shadow grows while the card is in the air */
+  box-shadow: 0 calc(8px + var(--lift, 0) * 70px) calc(24px + var(--lift, 0) * 90px) rgba(0, 0, 0, calc(.6 + var(--lift, 0) * .3));
+  overflow: clip;
+}
+.card:first-child { border-top-color: transparent; }
+/* Darkens a card as the next one covers it */
+.card::after {
+  content: ""; position: absolute; inset: 0; z-index: 20;
+  background: #000; border-radius: inherit;
+  opacity: var(--dim, 0); pointer-events: none;
+}
+/* Gold sheen along the leading edge of the incoming card */
+.card::before {
+  content: ""; position: absolute; left: 10%; right: 10%; bottom: 0; height: 1px; z-index: 21;
+  background: linear-gradient(90deg, transparent, rgba(248, 217, 152, .7), transparent);
+  opacity: calc(var(--edge, 0) * var(--frame, 1)); pointer-events: none;
+}
+
+/* Persona-style slanted card label */
+.card-tab {
+  position: absolute; z-index: 15;
+  top: clamp(18px, 2.4vw, 28px); left: clamp(18px, 2.6vw, 34px);
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 7px 18px 7px 14px;
+  background: var(--gold); color: #000;
+  font: 400 clamp(15px, 1.3vw, 19px)/1 var(--f-h2);
+  letter-spacing: .04em; text-transform: uppercase;
+  transform: skewX(-14deg);
+  box-shadow: 4px 4px 0 rgba(248, 217, 152, .25);
+}
+.card-tab > * { transform: skewX(14deg); }
+.card-tab b { font-family: var(--f-h1); font-weight: 400; font-size: 1.25em; }
+
+/* Section spacing now comes from the card */
+.card .hero { padding-top: 0; padding-bottom: clamp(28px, 5vh, 64px); }
+.card .about { margin: 0 auto; }
+.card--case { padding-left: var(--gutter); padding-right: var(--gutter); }
+.card .others { padding-top: 0; }
+.card .contact { padding-top: 0; padding-bottom: 0; }
+.card .section-title { margin-bottom: clamp(28px, 4vw, 56px); }
+.card--case .section-title { margin-bottom: clamp(24px, 3vw, 40px); }
+section[id], article[id] { scroll-margin-top: 0; }
+
+@media (max-width: 860px) {
+  .card { padding-top: 92px; padding-bottom: 56px; }
+  .card-tab { top: 82px; left: 16px; padding: 5px 14px 5px 10px; }
+  .card--intro .card-tab { display: none; }
+  .card:not(.card--intro) { padding-top: 132px; }
+}
+
+/* Without motion the cards simply stack in the page */
+@media (prefers-reduced-motion: reduce) {
+  .card { position: relative; top: auto; }
+  .card + .card { margin-top: 16px; }
+}
+/* The label flashes on the card in the air and fades shortly after it lands */
+.card-tab { opacity: 0; transition: opacity .5s ease .45s; }
+.card.is-flying .card-tab { opacity: 1; transition: none; }
+
+/* At rest a card fills the screen with no visible frame. The card's edge and
+   rounded corners only show while it's in the air or being pushed back. */
+.deck { padding: 0; }
+.card {
+  border-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  transition: border-radius .35s ease, border-color .35s ease;
+}
+.card.is-flying, .card.is-back {
+  border-width: .5px;
+  border-color: rgba(248, 217, 152, calc(.3 * var(--frame, 0)));
+  border-radius: clamp(12px, 1.4vw, 18px);
+  box-shadow: 0 calc(8px + var(--lift, 0) * 70px) calc(24px + var(--lift, 0) * 90px) rgba(0, 0, 0, calc(.6 + var(--lift, 0) * .3));
+  transition: none;
+}
+
+/* Other Videos and Contact are glass sheets over the faded, blurred page behind */
+.card--others, .card--contact {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .03) 18%, rgba(255, 255, 255, .02)),
+    rgba(0, 0, 0, .35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+
+/* Footer sits inside the Contact card, with some room below the photo */
+.card--contact .footer { margin-top: clamp(70px, 9vh, 120px); }
+
+/* Other videos hover: the card you're on lifts with a soft warm glow while the
+   rest step back a little. Everything eases slowly so it never feels snappy. */
+.vcard {
+  transition: opacity .5s ease, filter .5s ease, transform .55s cubic-bezier(.2, .7, .2, 1);
+}
+.vcard-media {
+  transition: box-shadow .55s ease, transform .55s cubic-bezier(.2, .7, .2, 1);
+}
+.vcard-media video { transition: transform .9s cubic-bezier(.2, .7, .2, 1), filter .5s ease; filter: brightness(.92); }
+.vcard h3 { transition: color .45s ease; }
+@media (hover: hover) {
+  .vcard:hover, .vcard:focus-visible { transform: translateY(-6px); }
+  .vcard:hover .vcard-media, .vcard:focus-visible .vcard-media {
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .55), 0 0 0 1px rgba(248, 217, 152, .18), 0 10px 60px rgba(248, 217, 152, .14);
+  }
+  .vcard:hover .vcard-media video, .vcard:focus-visible .vcard-media video { transform: scale(1.03); filter: brightness(1.05); }
+  .video-grid:has(.vcard:hover) .vcard:not(:hover) { opacity: .5; filter: saturate(.6); }
+}

@@ -46,7 +46,9 @@
   </nav>
 </header>
 
-<main id="main">
+<main id="main" class="deck">
+
+<div class="card card--intro" data-label="Intro">
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top" aria-label="Intro">
@@ -83,7 +85,10 @@
   </div>
 </section>
 
+</div>
+
 <!-- ============ ABOUT ============ -->
+<div class="card card--about" data-label="Hello">
 <section class="about" id="about">
   <div class="about-text" data-reveal="left">
     <div class="sparkles s-top" aria-hidden="true">
@@ -103,8 +108,10 @@
   </div>
 </section>
 
+</div>
+
 <!-- ============ CASE STUDIES ============ -->
-<section class="cases" id="case-studies" aria-label="Case studies">
+<div class="card card--case" id="case-studies" data-label="The Local Legends">
   <h2 class="section-title" data-reveal="up">Case Studies</h2>
 
   <article class="case case--tll" id="the-local-legends" data-reveal-group>
@@ -124,7 +131,9 @@
       <img src="assets/img/tll-3.webp" alt="Maher and Mono at The Local" width="820" height="512" loading="lazy" data-reveal="up" style="--d:1.3s">
     </div>
   </article>
+</div>
 
+<div class="card card--case" data-label="Toronto Legends">
   <article class="case case--goml" id="toronto-legends" data-reveal-group>
     <div class="case-media" data-reveal="up">
       <video class="hover-video" src="assets/video/goml-promo.mp4" poster="assets/img/goml-poster.webp" muted loop playsinline preload="none"></video>
@@ -143,7 +152,9 @@
       <img src="assets/img/goml-3.webp" alt="Moky, 4th best Melee player in the world" width="820" height="460" loading="lazy" data-reveal="up" style="--d:1.3s">
     </div>
   </article>
+</div>
 
+<div class="card card--case" data-label="Nounsvitational">
   <article class="case case--nouns" id="nounsvitational" data-reveal-group>
     <div class="case-media" data-reveal="up">
       <video class="hover-video" src="assets/video/nouns-final.mp4" poster="assets/img/nouns-poster.webp" muted loop playsinline preload="none"></video>
@@ -162,9 +173,10 @@
       <img src="assets/img/nouns-3.webp" alt="2 at Tipped Off title card" width="820" height="462" loading="lazy" data-reveal="up" style="--d:1.3s">
     </div>
   </article>
-</section>
+</div>
 
 <!-- ============ OTHER VIDEOS ============ -->
+<div class="card card--others" data-label="Other Videos" data-leeway data-glass>
 <section class="others" id="other-videos">
   <h2 class="section-title" data-reveal="up">Other videos</h2>
   <div class="video-grid">
@@ -203,7 +215,10 @@
   </div>
 </section>
 
+</div>
+
 <!-- ============ CONTACT ============ -->
+<div class="card card--contact" data-label="Contact" data-glass>
 <section class="contact" id="contact">
   <h2 class="section-title" data-reveal="up">Contact Me</h2>
   <div class="contact-grid">
@@ -221,8 +236,6 @@
     </div>
   </div>
 </section>
-
-</main>
 
 <!-- ============ FOOTER ============ -->
 <footer class="footer">
@@ -255,6 +268,11 @@
     <img class="foot-sig" src="assets/img/signature.png" alt="Ashu signature" width="420" height="328">
   </div>
 </footer>
+</div>
+
+</main>
+
+
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="js/main.js"></script>
