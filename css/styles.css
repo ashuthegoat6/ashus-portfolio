@@ -686,11 +686,18 @@ html.js .vcard[data-reveal] {
   box-shadow: none;
 }
 .card--case.is-flying::before { display: none; }
+/* After the card lands, the images and heading fade in slowly while their
+   blur clears a touch slower, so they come into focus smoothly */
 html.js .case-stills,
-html.js .card--case .section-title[data-reveal] { transition: opacity .3s ease, filter .3s ease, transform .3s ease; }
-/* Hidden while the card is thrown in, fading in quickly once it lands */
+html.js .card--case .section-title[data-reveal] {
+  transition:
+    opacity .55s cubic-bezier(.25, .1, .25, 1),
+    filter .7s cubic-bezier(.25, .1, .25, 1),
+    transform .55s cubic-bezier(.25, .1, .25, 1);
+}
+/* Hidden and blurred while the card is thrown in */
 html.js .card--case.is-flying .case-stills,
-html.js .card--case.is-flying .section-title[data-reveal] { opacity: 0; transition: none; }
+html.js .card--case.is-flying .section-title[data-reveal] { opacity: 0; filter: blur(6px); transition: none; }
 /* Pushed back, or tossed away when scrolling up: the images and heading
    fade and blur out quickly instead of vanishing */
 html.js .card--case.is-back .case-stills,
@@ -703,3 +710,30 @@ html.js .card--case.is-flying.is-leaving .section-title[data-reveal] {
 }
 /* The images fade with the row now, not on their own delayed timers */
 html.js .card--case .case-stills [data-reveal] { opacity: 1; transform: none; transition: none; }
+
+/* Footer sits at the very bottom of the Contact screen, using all spare space */
+@media (min-width: 761px) {
+  .card--contact { justify-content: flex-start; }
+  .card--contact .footer { margin-top: auto; }
+  .card--contact .contact { margin-bottom: clamp(26px, 5vh, 80px); }
+}
+
+/* Footer: raise it back up by about half of the last drop (~4vh) */
+@media (min-width: 761px) {
+  .card--contact { padding-bottom: calc(clamp(14px, 2.5vh, 28px) + 4.2vh); }
+}
+
+/* Opens the case study page. The link covers the whole video block. */
+.case-link {
+  color: var(--gold); font-family: var(--f-h1); line-height: 1;
+  font-size: max(17px, calc(32 * var(--u)));
+}
+.case-link::after { content: ""; position: absolute; inset: 0; z-index: 3; }
+.case-link span {
+  display: inline-block; position: relative;
+  padding: max(8px, calc(12 * var(--u))) max(20px, calc(32 * var(--u)));
+  border: 1.5px solid rgba(248, 217, 152, .65); border-radius: 100px;
+  background: rgba(0, 0, 0, .35);
+  transition: background .35s ease, color .35s ease;
+}
+.case-link:hover span, .case-link:focus-visible span { background: var(--gold); color: #000; }

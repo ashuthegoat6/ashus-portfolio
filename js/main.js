@@ -77,6 +77,19 @@
   let vh = window.innerHeight;
   let cur = 0;            // the card on top of the pile
   let animating = false;
+  // The card named in the address when the page loads, until the visitor moves
+  let openOn = -1;
+  if (location.hash.length > 1 && location.hash !== '#top') {
+    const el = document.getElementById(location.hash.slice(1));
+    openOn = el ? cards.indexOf(el.closest('.card')) : -1;
+    if (openOn > -1 && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+  }
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((t) =>
+    window.addEventListener(t, () => { openOn = -1; }, { passive: true, capture: true }));
+  // Leaving for a case study: remember the card, so Back returns to it
+  document.querySelectorAll('.case-link').forEach((a) => a.addEventListener('click', () => {
+    history.replaceState(null, '', '#' + a.closest('.case').id);
+  }));
   const amp = () => (window.innerWidth < 860 ? 0.6 : 1);
 
   const stickOf = (i) => Math.min(0, vh - cards[i].offsetHeight);
@@ -96,6 +109,15 @@
       y += card.offsetHeight;
     });
     if (reduceMotion || animating) return;
+    // Arriving with a link such as index.html#contact: open on that card, and
+    // stay on it while fonts and pictures settle the layout
+    if (openOn > -1) {
+      cur = openOn;
+      jumpTo(tops[cur]);
+      revealCard(cards[cur]);
+      renderStatic();
+      return;
+    }
     // Work out which card is on top and keep the scroll inside its range
     const sy = window.scrollY;
     cur = 0;
